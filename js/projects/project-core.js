@@ -1,26 +1,25 @@
 import * as view from "./project-view.js"
+import * as tasks from "../tasks/task-core.js"
 
 export function setup(projects){
-
-    const creationModal = document.querySelector("#project-creation")
-
-    const editionModal = document.querySelector("#project-edition")
-
-    view.addCloseEvent(creationModal)
-    view.addCloseEvent(editionModal)
     
-    view.addCreationListerner()
+    view.creationSetup()
 
     view.renderProjectsList(projects)
 
     view.renderProject(projects[0])
-
-    view.addEditListener(projects[0])
 }
 
-export function update(){
+export function updateList(){
     const projects = network.getProjects()
 
     view.renderProjectsList(projects)
 }
 
+export function changeProject(project){
+
+
+    const taskList = network.getTasksByProjectId(project.id)
+
+    tasks.update(taskList)
+}
