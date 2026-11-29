@@ -102,6 +102,18 @@ body {
     flex-direction: row;
     align-items: center;
     gap: 10px;
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.projects-list .project:hover {
+    background-color: #ffffff15;
+}
+
+.projects-list .project.active {
+    background-color: var(--brand);
 }
 
 .projects-list .project-svg {
@@ -277,6 +289,13 @@ body {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px #00000018;
 }
 
 .task .task-title {
@@ -299,6 +318,13 @@ body {
 
 .task .task-schedule {
     font-size: 1rem;
+}
+
+.task-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
 }
 
 .task .task-priority {
@@ -330,6 +356,26 @@ body {
 
 .priority-icon[priority="Low"] {
     fill: var(--done);
+}
+
+.task-status-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.status-btn {
+    padding: 4px 10px;
+    border: 1px solid var(--brand);
+    border-radius: 8px;
+    background-color: var(--brand-transparent);
+    color: var(--brand);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.status-btn:hover {
+    background-color: var(--brand);
+    color: var(--light-background);
 }
 
 .new-task {
@@ -542,6 +588,40 @@ form .close {
     background: none;
     color: var(--to-do);
     cursor: pointer;
+}
+
+.api-feedback {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 9999;
+    padding: 0.75rem 1.25rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--light-background);
+    box-shadow: 0 4px 14px #00000030;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.api-feedback.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.api-feedback.loading {
+    background-color: var(--dark-background);
+}
+
+.api-feedback.success {
+    background-color: var(--done);
+}
+
+.api-feedback.error {
+    background-color: var(--to-do);
 }
 
 /*Square*/
