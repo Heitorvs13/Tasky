@@ -1,23 +1,27 @@
-let timer
+let timer;
 
-export function setup(tasks, updateFunction){
-    const searchField = document.querySelector("#task-search")
+export function setup(getTasksFn, updateFunction) {
+    const searchField = document.querySelector("#task-search");
 
     searchField.addEventListener("input", (event) => {
-        const term = event.target.value
+        const term = event.target.value;
 
-        clearTimeout(timer)
+        clearTimeout(timer);
 
-        timer = setTimeout(() =>{
-            updateFunction(filter(tasks, term))
-        }, 400)
-    })
-
-
+        timer = setTimeout(() => {
+            const currentTasks = typeof getTasksFn === "function" ? getTasksFn() : getTasksFn;
+            updateFunction(filter(currentTasks, term));
+        }, 400);
+    });
 }
 
-function filter(tasks, term){
-    return tasks.filter(task => 
-        task.title.toLowerCase().includes(term.toLowerCase())
-    )
+function filter(tasks, term) {
+    const normalized = term.trim().toLowerCase();
+    if (!normalized) return tasks;
+
+    return tasks.filter(task =>
+        (task.title && task.title.toLowerCase().includes(normalized)) ||
+        (task.responsible && task.responsible.toLowerCase().includes(normalized)) ||
+        (task.description && task.description.toLowerCase().includes(normalized))
+    );
 }

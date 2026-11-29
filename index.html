@@ -12,7 +12,7 @@
 <body>
     <aside class="menu">
         <section class="user">
-            <svg class="user-icon" width="100" height="100">
+            <svg class="user-icon" width="100" height="100" aria-hidden="true">
                 <circle cx="50" cy="50" r="50" fill="#D9D9D9" />
             </svg>
             <h1 class="user-name">Nome do usuário</h1>
@@ -20,70 +20,51 @@
         <hr>
         <section class="projects">
             <h1>Projetos:</h1>
-            <ul class="projects-list">
-                <li class="project">
-                    <img src="assets/svg/project.svg" alt="none" class="project-svg">
-                    <h2 class="project-name">Projeto #1</h2>
-                </li>
-            </ul>
+            <ul class="projects-list"></ul>
         </section>
         <section class="new-project-section">
-            <button class="new-project" id="new-project">+ Projeto</button>
+            <button class="new-project" id="new-project" type="button">+ Projeto</button>
         </section>
     </aside>
+
     <main class="kambam">
         <header>
-            <div class="header-menu">
-                <h1 id="menu-project-title">Projeto #1</h1>
+            <div class="header-menu" role="button" tabindex="0" aria-label="Editar projeto atual">
+                <h1 id="menu-project-title">Carregando...</h1>
                 <svg class="edit-project" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" hidden>
                     <path
                         d="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4,0 0.78,0.15T19.05,3.6L20.43,5q0.3,0.27 0.44,0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3ZM19,6.4L17.6,5L19,6.4ZM15.48,8.52L14.78,7.8L16.2,9.23l-0.72-0.7Z" />
                 </svg>
             </div>
+            <label for="task-search" hidden>Pesquisar tarefas</label>
             <input type="text" class="search-task" name="task-search" id="task-search" placeholder="Pesquisar">
         </header>
+
         <div class="tasks">
             <section class="tasks-pending">
                 <header>
                     <h2>Pendentes</h2>
                 </header>
-                <div class="pending-list">
-                    <article class="task">
-                        <h3 class="task-title">Tarefa #1</h3>
-                        <hr>
-                        <p class="task-description">Algumas linhas descrevendo as ações necessárias para a conclusão da
-                            tarefa</p>
-                        <p class="task-responsible">Responsável: Heitor Vieira</p>
-                        <p class="task-schedule">Expira em: <time datetime="01/01/2027">01/01/2027</time></p>
-                        <div class="task-priority">
-                            <svg class="priority-icon" priority="high" height="50" width="50">
-                                <circle cx="25" cy="25" r="25" />
-                            </svg>
-                            <p class="priority-title">Prioridade Alta</p>
-                        </div>
-                    </article>
-                </div>
+                <div class="pending-list"></div>
             </section>
             <section class="tasks-doing">
                 <header>
                     <h2>Fazendo</h2>
                 </header>
-                <div class="doing-list">
-
-                </div>
+                <div class="doing-list"></div>
             </section>
             <section class="tasks-done">
                 <header>
                     <h2>Finalizadas</h2>
                 </header>
-                <div class="done-list">
-
-                </div>
+                <div class="done-list"></div>
             </section>
         </div>
-        <button class="new-task" id="create-task">+ Nova Tarefa</button>
+
+        <button class="new-task" id="create-task" type="button">+ Nova Tarefa</button>
     </main>
 
+    <!-- Modal de Criação de Tarefa -->
     <dialog class="task-creation-modal" id="task-creation">
         <form class="task-creation" id="task-creation-form">
             <h1>Nova Tarefa:</h1>
@@ -91,24 +72,23 @@
             <hr>
 
             <div class="input-line">
-                <label for="task-title">Título da Tarefa: *</label>
-                <input type="text" name="task-title" id="task-title" placeholder="Informe o título da Tarefa" required>
+                <label for="create-task-title">Título da Tarefa: *</label>
+                <input type="text" name="task-title" id="create-task-title" placeholder="Informe o título da Tarefa" required>
             </div>
 
             <div class="input-line">
-                <label for="task-description">Descrição da Tarefa:</label>
-                <textarea name="task-description" id="task-descritpion" placeholder="Descreva a tarefa"></textarea>
+                <label for="create-task-description">Descrição da Tarefa:</label>
+                <textarea name="task-description" id="create-task-description" placeholder="Descreva a tarefa"></textarea>
             </div>
 
             <div class="input-line">
-                <label for="task-responsible">Responsável: *</label>
-                <input type="text" name="task-responsible" id="task-responsible" placeholder="Informe o responsável"
-                    required>
+                <label for="create-task-responsible">Responsável: *</label>
+                <input type="text" name="task-responsible" id="create-task-responsible" placeholder="Informe o responsável" required>
             </div>
 
             <div class="input-line">
-                <label for="task-schedule">Data de expiração: *</label>
-                <input type="date" name="task-schedule" id="task-schedule" required>
+                <label for="create-task-schedule">Data de expiração: *</label>
+                <input type="date" name="task-schedule" id="create-task-schedule" required>
             </div>
 
             <fieldset class="task-priority-input">
@@ -116,42 +96,43 @@
 
                 <ul>
                     <li>
-                        <label for="low" class="priority-input">
+                        <label for="create-low" class="priority-input">
                             <svg class="priority-icon" priority="Low" height="50" width="50">
                                 <circle cx="25" cy="25" r="25" />
                             </svg>
                             Baixa
-                            <input type="radio" id="Low" name="priority" value="Low" checked hidden>
+                            <input type="radio" id="create-low" name="priority" value="Low" checked hidden>
                         </label>
                     </li>
                     <li>
-                        <label for="medium" class="priority-input">
+                        <label for="create-medium" class="priority-input">
                             <svg class="priority-icon" priority="Medium" height="50" width="50">
                                 <circle cx="25" cy="25" r="25" />
                             </svg>
                             Média
-                            <input type="radio" id="Medium" name="priority" value="Medium" hidden>
+                            <input type="radio" id="create-medium" name="priority" value="Medium" hidden>
                         </label>
                     </li>
                     <li>
-                        <label for="high" class="priority-input">
+                        <label for="create-high" class="priority-input">
                             <svg class="priority-icon" priority="High" height="50" width="50">
                                 <circle cx="25" cy="25" r="25" />
                             </svg>
                             Alta
-                            <input type="radio" id="High" name="priority" value="High" hidden>
+                            <input type="radio" id="create-high" name="priority" value="High" hidden>
                         </label>
                     </li>
                 </ul>
-
             </fieldset>
+
             <div class="form-end">
                 <button type="submit">Salvar</button>
             </div>
-            <button class="close" type="button">X</button>
+            <button class="close" type="button" aria-label="Fechar modal">X</button>
         </form>
     </dialog>
 
+    <!-- Modal de Edição de Tarefa -->
     <dialog class="task-edit-modal" id="task-edition">
         <form class="task-edition" id="task-edition-form">
             <h1 id="title">Tarefa</h1>
@@ -159,24 +140,23 @@
             <hr>
 
             <div class="input-line">
-                <label for="task-title">Título da Tarefa: *</label>
-                <input type="text" name="task-title" id="task-title" placeholder="Informe o título da Tarefa" required>
+                <label for="edit-task-title">Título da Tarefa: *</label>
+                <input type="text" name="task-title" id="edit-task-title" placeholder="Informe o título da Tarefa" required>
             </div>
 
             <div class="input-line">
-                <label for="task-description">Descrição da Tarefa:</label>
-                <textarea name="task-description" id="task-description" placeholder="Descreva a tarefa"></textarea>
+                <label for="edit-task-description">Descrição da Tarefa:</label>
+                <textarea name="task-description" id="edit-task-description" placeholder="Descreva a tarefa"></textarea>
             </div>
 
             <div class="input-line">
-                <label for="task-responsible">Responsável: *</label>
-                <input type="text" name="task-responsible" id="task-responsible" placeholder="Informe o responsável"
-                    required>
+                <label for="edit-task-responsible">Responsável: *</label>
+                <input type="text" name="task-responsible" id="edit-task-responsible" placeholder="Informe o responsável" required>
             </div>
 
             <div class="input-line">
-                <label for="task-schedule">Data de expiração: *</label>
-                <input type="date" name="task-schedule" id="task-schedule" required>
+                <label for="edit-task-schedule">Data de expiração: *</label>
+                <input type="date" name="task-schedule" id="edit-task-schedule" required>
             </div>
 
             <fieldset class="task-priority-input">
@@ -184,73 +164,73 @@
 
                 <ul>
                     <li>
-                        <label for="low" class="priority-input">
+                        <label for="edit-low" class="priority-input">
                             <svg class="priority-icon" priority="Low" height="50" width="50">
                                 <circle cx="25" cy="25" r="25" />
                             </svg>
                             Baixa
-                            <input type="radio" id="Low" name="priority" value="Low" hidden>
+                            <input type="radio" id="edit-low" name="priority" value="Low" hidden>
                         </label>
                     </li>
                     <li>
-                        <label for="medium" class="priority-input">
+                        <label for="edit-medium" class="priority-input">
                             <svg class="priority-icon" priority="Medium" height="50" width="50">
                                 <circle cx="25" cy="25" r="25" />
                             </svg>
                             Média
-                            <input type="radio" id="Medium" name="priority" value="Medium" hidden>
+                            <input type="radio" id="edit-medium" name="priority" value="Medium" hidden>
                         </label>
                     </li>
                     <li>
-                        <label for="high" class="priority-input">
+                        <label for="edit-high" class="priority-input">
                             <svg class="priority-icon" priority="High" height="50" width="50">
                                 <circle cx="25" cy="25" r="25" />
                             </svg>
                             Alta
-                            <input type="radio" id="High" name="priority" value="High" hidden>
+                            <input type="radio" id="edit-high" name="priority" value="High" hidden>
                         </label>
                     </li>
                 </ul>
-
             </fieldset>
+
             <div class="form-end">
                 <button type="submit">Salvar</button>
-                <button class="delete">Excluir</button>
+                <button class="delete" type="button">Excluir</button>
             </div>
-            <button class="close" type="button">X</button>
+            <button class="close" type="button" aria-label="Fechar modal">X</button>
         </form>
     </dialog>
 
+    <!-- Modal de Criação de Projeto -->
     <dialog class="project-creation-modal" id="project-creation">
         <form class="project-creation" id="project-creation-form">
-            <h1 id="title">Novo Projeto:</h1>
+            <h1>Novo Projeto:</h1>
             <hr>
             <div class="input-line">
-                <label for="task-title">Título do Projeto: *</label>
-                <input type="text" name="project-title" id="project-title" placeholder="Informe o título do Projeto"
-                    required>
+                <label for="create-project-title">Título do Projeto: *</label>
+                <input type="text" name="project-title" id="create-project-title" placeholder="Informe o título do Projeto" required>
             </div>
             <div class="form-end">
                 <button type="submit">Salvar</button>
             </div>
-            <button class="close" type="button">X</button>
+            <button class="close" type="button" aria-label="Fechar modal">X</button>
         </form>
     </dialog>
 
+    <!-- Modal de Edição de Projeto -->
     <dialog class="project-edition-modal" id="project-edition">
         <form class="project-edition" id="project-edition-form">
-            <h1 id="title">Novo Projeto:</h1>
+            <h1 id="title">Editar Projeto:</h1>
             <hr>
             <div class="input-line">
-                <label for="task-title">Título do Projeto: *</label>
-                <input type="text" name="project-title" id="project-title" placeholder="Informe o título do Projeto"
-                    required>
+                <label for="edit-project-title">Título do Projeto: *</label>
+                <input type="text" name="project-title" id="edit-project-title" placeholder="Informe o título do Projeto" required>
             </div>
             <div class="form-end">
                 <button type="submit">Salvar</button>
-                <button class="delete">Excluir</button>
+                <button class="delete" type="button">Excluir</button>
             </div>
-            <button class="close" type="button">X</button>
+            <button class="close" type="button" aria-label="Fechar modal">X</button>
         </form>
     </dialog>
 </body>

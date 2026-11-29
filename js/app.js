@@ -1,30 +1,18 @@
-import * as project from "./projects/project-core.js"
-import * as task from "./tasks/task-core.js"
-import * as search from "./utils/taskSearch.js"
+import * as project from "./projects/project-core.js";
+import * as task from "./tasks/task-core.js";
+import * as search from "./utils/taskSearch.js";
 
-const tasks = [{
-    title: "Estruturar a página",
-    description: "Implementar a estrutura da página do projeto utilizando HTML semântico e respeitando as regras de acessibilidade",
-    status: "Doing",
-    schedule: "28/10/2026",
-    responsible: "Heitor",
-    priority: "High",
-    id: "1",
-    projectId: "1"
-}]
+async function init() {
+    // Inicializa listeners e estado das tarefas
+    task.setup();
 
-const projects = [{
-    id: "1",
-    name: "Tasky"
-},{
-    id: 2,
-    name: "Implementação da API"
-},{
-    id: 3,
-    name: "Interação com o usuário"
-}]
+    // Conecta a barra de pesquisa aos dados dinâmicos atuais das tarefas
+    search.setup(() => task.getCurrentTasks(), task.renderFiltered);
 
-project.setup(projects)
-task.setup(tasks)
+    // Carrega os projetos via GET /projects e dispara o carregamento das tarefas do projeto ativo
+    await project.setup(async (selectedProject) => {
+        await task.loadByProject(selectedProject ? selectedProject.id : null);
+    });
+}
 
-search.setup(tasks, task.update)
+init();
