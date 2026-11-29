@@ -231,29 +231,6 @@ function appendStatusButtons(container, task) {
 function renderEditionModal(task) {
     selectedTaskForEdit = task;
     const editionModal = document.querySelector("#task-edition")
-    const taskActionsEl = editionModal.querySelector(".task-actions")
-
-    taskActionsEl.innerHTML = ""
-
-    switch (task.status) {
-        case "Pending":
-            taskActionsEl.innerHTML = `<p class="spacer"></p>
-                <h2 class="actual-phase">Pendente</h2>
-                <button class="move-forward" data-target="Doing">Fazendo →</button>`;
-            break
-        case "Doing":
-            taskActionsEl.innerHTML = `
-                <button class="move-backward" data-target="Pending">← Pendente</button>
-                <h2 class="actual-phase">Fazendo</h2>
-                <button class="move-forward" data-target="Done">Feito →</button>`
-            break
-        case "Done":
-            taskActionsEl.innerHTML = `
-                <button class="move-backward" data-target="Doing">← Fazendo</button>
-                <h2 class="actual-phase">Feito</h2>
-                <p class="spacer"></p>`
-
-    }
     updateEditionModal(editionModal, task)
     addCloseEvent(editionModal)
     editionModal.showModal()
