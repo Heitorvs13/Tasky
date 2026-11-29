@@ -459,6 +459,48 @@ form .task-priority-input {
     }
 }
 
+form .task-actions {
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-actions button{
+    width: 20%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: calc(1rem + 20px);
+}
+
+.task-actions .spacer{
+    width: 20%;
+    height: calc(1rem + 20px);
+}
+
+.task-actions button[data-target="Pending"]{
+    border: 1px solid var(--to-do);
+    background-color: var(--to-do-transparent);
+    color: var(--to-do);
+}
+
+.task-actions button[data-target="Doing"]{
+    border: 1px solid var(--doing);
+    background-color: var(--doing-transparent);
+    color: var(--doing);
+}
+
+.task-actions button[data-target="Done"]{
+    border: 1px solid var(--done);
+    background-color: var(--done-transparent);
+    color: var(--done);
+}
+
+.task-actions .actual-phase{
+    font-weight: 600;
+}
+
 form .form-end {
     width: 100%;
     padding: 10px;
@@ -468,7 +510,7 @@ form .form-end {
     align-items: center;
 }
 
-form button[type="submit"] {
+form .save {
     padding: 10px 20px;
     background-color: var(--brand);
     color: var(--light-background);
