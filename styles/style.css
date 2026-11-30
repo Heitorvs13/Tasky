@@ -22,11 +22,13 @@
 }
 
 body {
+    height: 100dvh;
     display: grid;
     grid-template-columns: 350px 1fr;
     grid-template-areas: "menu kambam";
     gap: 10px;
     font-family: Inter;
+    grid-template-rows: minmax(0, 1fr);
 }
 
 .menu {
@@ -148,6 +150,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    height: 100%;
+    min-height: 0;
 }
 
 .kambam header {
@@ -196,18 +200,36 @@ body {
 }
 
 .kambam .tasks {
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
     grid-template-areas: "tasks-pending tasks-doing tasks-done";
-    gap: 0.5rem
+    gap: 0.5rem;
 }
 
-.tasks .tasks-pending {
+.tasks .tasks-pending,
+.tasks .tasks-doing,
+.tasks .tasks-done {
     padding: 0 5px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    height: 100%;
+    min-height: 0;
+}
+
+.tasks-pending .pending-list,
+.tasks-doing .doing-list,
+.tasks-done .done-list {
+    flex: 1;
+    min-height: 0;
+    padding: 20px 20px 120px 20px; /* 120px embaixo evita que o botão cubra o último card */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
 }
 
 .tasks-pending header {
@@ -221,21 +243,6 @@ body {
     font-size: 2rem;
 }
 
-.tasks-pending .pending-list {
-    height: 100%;
-    padding: 20px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.tasks .tasks-doing {
-    padding: 0 5px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
 .tasks-doing header {
     width: 100%;
     border-bottom: 4px solid var(--doing);
@@ -247,21 +254,6 @@ body {
     font-size: 2rem;
 }
 
-.tasks-doing .doing-list {
-    height: 100%;
-    padding: 20px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.tasks .tasks-done {
-    padding: 0 5px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
 .tasks-done header {
     width: 100%;
     border-bottom: 4px solid var(--done);
@@ -271,14 +263,6 @@ body {
     color: var(--done);
     font-weight: 400;
     font-size: 2rem;
-}
-
-.tasks-done .done-list {
-    height: 100%;
-    padding: 20px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
 }
 
 .task {
