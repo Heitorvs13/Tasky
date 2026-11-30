@@ -631,21 +631,30 @@ form .close {
 
     body {
         display: flex;
+        height: auto;
+        min-height: 100dvh;
     }
 
     .kambam {
         width: 100%;
+        height: auto;
+        padding-bottom: 120px; /* evita que o botão de nova tarefa cubra o último card */
     }
 
     .menu {
-        position: absolute;
+        position: fixed;
         width: 350px;
-        height: 100%;
+        height: 100dvh;
+        top: 0;
         left: -350px;
     }
 
     .menu[class*="ativo"] {
         left: 0
+    }
+
+    .new-task {
+        position: fixed;
     }
 
     .kambam header {
@@ -658,10 +667,25 @@ form .close {
     }
 
     .kambam .tasks {
-        height: 100%;
+        flex: none;
+        height: auto;
         width: 100%;
         display: flex;
         flex-direction: column;
         gap: 0.5rem
+    }
+
+    .tasks .tasks-pending,
+    .tasks .tasks-doing,
+    .tasks .tasks-done {
+        height: auto;
+    }
+
+    .tasks-pending .pending-list,
+    .tasks-doing .doing-list,
+    .tasks-done .done-list {
+        flex: none;
+        overflow-y: visible;
+        padding-bottom: 20px;
     }
 }
